@@ -6,7 +6,7 @@ dotenv.config();
 
 const config: CodegenConfig = {
   overwrite: true,
-  schema: process.env.GRAPHQL_URL,
+  schema: process.env.REACT_APP_GRAPHQL_URL,
   // This assumes that all your source files are in a top-level `src/` directory - you might need to adjust this to your file structure
   documents: ["src/**/*.{ts,tsx}"],
   // Don't exit with non-zero status when there are no documents
