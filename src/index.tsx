@@ -1,10 +1,14 @@
 import React from "react";
 import ReactDOM from "react-dom/client";
-import { App } from "./App";
 
 import { ApolloClient, HttpLink, InMemoryCache } from "@apollo/client";
+import { loadDevMessages, loadErrorMessages } from "@apollo/client/dev";
 import { ApolloProvider } from "@apollo/client/react";
-import { loadErrorMessages, loadDevMessages } from "@apollo/client/dev";
+
+import { RouterProvider, createRouter } from "@tanstack/react-router";
+import { routeTree } from "./routeTree.gen";
+
+const router = createRouter({ routeTree });
 
 const client = new ApolloClient({
   link: new HttpLink({
@@ -16,7 +20,7 @@ const client = new ApolloClient({
   cache: new InMemoryCache(),
 });
 
-if (process.env.REACT_APP_DEVELOPMENT_MODE === 'true') {
+if (process.env.REACT_APP_DEVELOPMENT_MODE === "true") {
   loadDevMessages();
   loadErrorMessages();
 }
@@ -28,7 +32,7 @@ const root = ReactDOM.createRoot(
 root.render(
   <React.StrictMode>
     <ApolloProvider client={client}>
-      <App />
+      <RouterProvider router={router} />
     </ApolloProvider>
   </React.StrictMode>
 );
