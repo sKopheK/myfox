@@ -6,6 +6,10 @@ This project was bootstrapped with [Create React App](https://github.com/faceboo
 
 In the project directory, you can run:
 
+### `yarn codegen`
+
+Make sure to run this before app is built / started in development mode to have up to date types based on your graphQL server URL.
+
 ### `yarn start`
 
 Runs the app in the development mode.\
