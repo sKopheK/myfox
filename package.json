@@ -10,6 +10,7 @@
   "private": true,
   "dependencies": {
     "@apollo/client": "^3.11.10",
+    "@tanstack/react-router": "^1.131.41",
     "@testing-library/jest-dom": "^5.14.1",
     "@testing-library/react": "^13.0.0",
     "@testing-library/user-event": "^13.2.1",
@@ -26,9 +27,9 @@
     "typescript": "^5.9.2"
   },
   "scripts": {
-    "start": "cross-env BROWSER=none react-scripts start",
-    "build": "react-scripts build",
-    "test": "react-scripts test",
+    "start": "cross-env BROWSER=none craco start",
+    "build": "craco build",
+    "test": "craco test",
     "eject": "react-scripts eject",
     "codegen": "graphql-codegen --config codegen.ts"
   },
@@ -51,9 +52,11 @@
     ]
   },
   "devDependencies": {
+    "@craco/craco": "^7.1.0",
     "@graphql-codegen/cli": "^6.0.0",
     "@graphql-codegen/typescript": "^5.0.0",
     "@graphql-codegen/typescript-operations": "^5.0.0",
+    "@tanstack/router-plugin": "^1.131.43",
     "@types/graphql": "^14.5.0",
     "@types/react-router-dom": "^5.3.3",
     "@types/styled-components": "^5.1.34",

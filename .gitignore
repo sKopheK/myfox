@@ -28,3 +28,4 @@ documentation
 
 .env
 src/types/__generated__
+src/routeTree.gen.ts
