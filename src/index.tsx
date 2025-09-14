@@ -17,7 +17,20 @@ const client = new ApolloClient({
       "X-Api-Key": process.env.REACT_APP_API_KEY || "",
     },
   }),
-  cache: new InMemoryCache(),
+  cache: new InMemoryCache({
+    typePolicies: {
+      Query: {
+        fields: {
+          listCalendars: {
+            keyArgs: ["where"],
+            merge(existing = [], incoming) {
+              return [...existing, ...incoming];
+            },
+          },
+        },
+      },
+    },
+  }),
 });
 
 if (process.env.REACT_APP_DEVELOPMENT_MODE === "true") {
