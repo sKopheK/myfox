@@ -1,6 +1,11 @@
 {
-  "name": "myfox-programmer-task-skeleton",
-  "description": "Fill it",
+  "name": "myfox-programmer-task",
+  "description": "Senior FE developer interview assignment",
+  "author": {
+    "name": "Libor Pecinka",
+    "email": "libor.pecinka@lipe.cz",
+    "url": "https://github.com/skophek"
+  },
   "version": "0.1.0",
   "private": true,
   "dependencies": {
