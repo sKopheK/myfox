@@ -1,0 +1,15 @@
+.menu {
+  width: 220px;
+}
+
+.overflow {
+  white-space: nowrap;
+  width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+// overwriting MUI classes included later
+.menuIcon.menuIcon {
+  color: var(--top-bar-icon);
+}
