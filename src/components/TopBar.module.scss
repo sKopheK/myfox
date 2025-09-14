@@ -1,0 +1,32 @@
+@use 'src/styles/_colors';
+
+.appTitle {
+    font-weight: 600;
+    text-transform: uppercase;
+    color: colors.$top-bar-color;
+}
+
+.logoText {
+    flex-grow: 1;
+    display: flex;
+    align-items: center;
+    column-gap: .5rem;
+}
+
+.logo {
+    max-height: 25px;
+    width: auto;
+}
+
+// overwriting MUI classes included later
+.menuIcon.menuIcon {
+    color: colors.$top-bar-icon;
+}
+
+.container {
+    border-bottom: {
+        style: solid;
+        width: 4px;
+        color: colors.$top-bar-border;
+    }
+}

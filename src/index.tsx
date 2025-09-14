@@ -34,6 +34,15 @@ const theme = createTheme({
       '"Segoe UI Symbol"',
     ].join(','),
   },
+  components: {
+    MuiAppBar: {
+      styleOverrides: {
+        root: {
+          backgroundColor: '#ddd',
+        },
+      },
+    },
+  },
 });
 
 const client = new ApolloClient({

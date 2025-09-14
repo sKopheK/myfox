@@ -1,19 +1,9 @@
-import { createRootRoute, Link, Outlet } from '@tanstack/react-router'
+import { createRootRoute, Outlet } from '@tanstack/react-router'
+import { TopBar } from '../components/TopBar'
 
 const RootLayout = () => (
   <>
-    <div className="p-2 flex gap-2">
-      <Link to="/">
-        Moje rezervace
-      </Link>{' '}
-      <Link to="/profile">
-        Osobní údaje
-      </Link>
-      <Link to="#">
-        Odhlásit
-      </Link>
-    </div>
-    <hr />
+    <TopBar />
     <Outlet />
   </>
 )
