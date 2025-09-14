@@ -1,12 +1,10 @@
-@use "sass:map";
-
 $palette: (
-    gray-light: #ddd,
-    gray-medium: #555,
-    gray-dark: #333,
-    green: #17a619
+  gray-light: #ddd,
+  gray-medium-light: #888,
+  gray-medium: #555,
+  gray-dark: #333,
+  green: #17a619,
+  gray-lighter: #f2f7fa,
+  gray: #ccc,
+  black: #000,
 );
-
-$top-bar-color: map.get($palette, gray-medium);
-$top-bar-icon: map.get($palette, gray-dark);
-$top-bar-border: map.get($palette, green);

@@ -4,7 +4,6 @@ import {
   GetCalendarQueryVariables
 } from "../types/__generated__/graphql";
 
-// Define our own query types
 export const GET_RESERVATIONS: TypedDocumentNode<GetCalendarQuery, GetCalendarQueryVariables> = gql`
   query GetCalendar(
     $where: CalendarWhereInput!
@@ -17,7 +16,7 @@ export const GET_RESERVATIONS: TypedDocumentNode<GetCalendarQuery, GetCalendarQu
     $pastTake: Int = 5
   ) {
     upcoming: listCalendars(
-      where: { AND: [$where, { state: { equals: Open } }] }
+      where: { AND: [$where, { state: { equals: Open } }, { from: { isNull: false } }] }
       orderBy: $orderBy
       skip: $upcomingSkip
       take: $upcomingTake
@@ -25,7 +24,7 @@ export const GET_RESERVATIONS: TypedDocumentNode<GetCalendarQuery, GetCalendarQu
       ...Reservation
     }
     past: listCalendars(
-      where: { AND: [$where, { NOT: [{ state: { equals: Open } }] }] }
+      where: { AND: [$where, { NOT: [{ state: { equals: Open } }, { state: { equals: Canceled } }] }, { from: { isNull: false } }] }
       orderBy: $orderBy
       skip: $pastSkip
       take: $pastTake
@@ -38,11 +37,14 @@ export const GET_RESERVATIONS: TypedDocumentNode<GetCalendarQuery, GetCalendarQu
     from
     state
     carts {
+      id
       item {
         picture {
-          id
           secret
         }
+        name
+        duration
+        priceVat
       }
     }
     shop {
@@ -50,15 +52,13 @@ export const GET_RESERVATIONS: TypedDocumentNode<GetCalendarQuery, GetCalendarQu
       address {
         city
         street
-        latitude
-        longitude
       }
       phone
     }
     subject {
+      alias
       microsite {
         logo {
-          id
           secret
         }
       }

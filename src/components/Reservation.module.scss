@@ -1,0 +1,52 @@
+.heading {
+  color: var(--reservation-heading);
+}
+
+.description {
+  color: var(--reservation-meta);
+  font-size: 0.875rem;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 1rem;
+  align-items: start;
+}
+
+.logoWrapper {
+  width: 84px;
+  max-width: 84px;
+  aspect-ratio: 1/1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.5rem;
+  background-color: var(--gray-light);
+}
+
+.logo {
+  width: 100%;
+  aspect-ratio: 1/1;
+  object-fit: contain;
+}
+
+.itemList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.item {
+  display: flex;
+  flex-direction: column;
+}
+
+.itemName {
+  font-weight: 600;
+}
+
+.buttonWrapper {
+  display: flex;
+  gap: 0.8125rem;
+}

@@ -1,0 +1,28 @@
+@use "sass:map";
+@use "_colors";
+
+ul,
+li {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  @each $name, $value in colors.$palette {
+    --#{$name}: #{$value};
+  }
+
+  --top-bar-color: #{map.get(colors.$palette, gray-medium)};
+  --top-bar-icon: #{map.get(colors.$palette, gray-dark)};
+  --top-bar-border: #{map.get(colors.$palette, green)};
+  --top-bar-bg: #{map.get(colors.$palette, gray-lighter)};
+
+  --heading-color: #{map.get(colors.$palette, gray-medium)};
+
+  --reservation-heading: #{map.get(colors.$palette, gray-dark)};
+  --reservation-meta: #{map.get(colors.$palette, gray-medium-light)};
+
+  --button-bg: #{map.get(colors.$palette, gray)};
+  --button-text: #{map.get(colors.$palette, black)};
+}

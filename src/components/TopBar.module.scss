@@ -1,9 +1,7 @@
-@use 'src/styles/_colors';
-
 .appTitle {
     font-weight: 600;
     text-transform: uppercase;
-    color: colors.$top-bar-color;
+    color: var(--top-bar-color);
 }
 
 .logoText {
@@ -20,13 +18,13 @@
 
 // overwriting MUI classes included later
 .menuIcon.menuIcon {
-    color: colors.$top-bar-icon;
+    color: var(--top-bar-icon);
 }
 
 .container {
     border-bottom: {
         style: solid;
         width: 4px;
-        color: colors.$top-bar-border;
+        color: var(--top-bar-border);
     }
 }

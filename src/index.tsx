@@ -13,33 +13,64 @@ import CssBaseline from "@mui/material/CssBaseline";
 
 import "@fontsource/inter/300.css";
 import "@fontsource/inter/400.css";
-import "@fontsource/inter/500.css";
+import "@fontsource/inter/600.css";
 import "@fontsource/inter/700.css";
+
+import "./styles/general.scss";
 
 const router = createRouter({ routeTree });
 
 const theme = createTheme({
   typography: {
     fontFamily: [
-      'Inter',
-      '-apple-system',
-      'BlinkMacSystemFont',
+      "Inter",
+      "-apple-system",
+      "BlinkMacSystemFont",
       '"Segoe UI"',
-      'Roboto',
+      "Roboto",
       '"Helvetica Neue"',
-      'Arial',
-      'sans-serif',
+      "Arial",
+      "sans-serif",
       '"Apple Color Emoji"',
       '"Segoe UI Emoji"',
       '"Segoe UI Symbol"',
-    ].join(','),
+    ].join(","),
+    h1: {
+      fontSize: 22,
+      fontWeight: 600,
+      color: "var(--heading-color)",
+      marginBottom: "1rem",
+    },
+    h2: {
+      fontSize: 18,
+      fontWeight: 600,
+    },
   },
   components: {
     MuiAppBar: {
       styleOverrides: {
         root: {
-          backgroundColor: '#ddd',
+          backgroundColor: "var(--top-bar-bg)",
         },
+      },
+    },
+    MuiCard: {
+      styleOverrides: {
+        root: {
+          boxShadow: "0px 0px 17px 3px #0000001A",
+        },
+      },
+    },
+    MuiButton: {
+      styleOverrides: {
+        root: {
+          textTransform: "none",
+          color: "var(--button-text)",
+          backgroundColor: "var(--button-bg)",
+        },
+      },
+      defaultProps: {
+        disableElevation: true,
       },
     },
   },
