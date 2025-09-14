@@ -2,6 +2,10 @@
 
 This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
 
+## Environment variables
+
+It's crucical to create .env file with config variables - see .env.example for detail
+
 ## Available Scripts
 
 In the project directory, you can run:

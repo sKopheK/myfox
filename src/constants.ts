@@ -1,0 +1,1 @@
+export const REGISTRATION_FORM_URL_ALIAS_VARIABLE = '{{alias}}'
