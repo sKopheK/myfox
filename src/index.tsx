@@ -8,8 +8,10 @@ import { ApolloProvider } from "@apollo/client/react";
 import { RouterProvider, createRouter } from "@tanstack/react-router";
 import { routeTree } from "./routeTree.gen";
 
-import { ThemeProvider, createTheme } from "@mui/material/styles";
 import CssBaseline from "@mui/material/CssBaseline";
+import { ThemeProvider, createTheme } from "@mui/material/styles";
+
+import { UserProvider } from "./UserContext";
 
 import "@fontsource/inter/300.css";
 import "@fontsource/inter/400.css";
@@ -113,7 +115,9 @@ root.render(
     <ThemeProvider theme={theme}>
       <CssBaseline />
       <ApolloProvider client={client}>
-        <RouterProvider router={router} />
+        <UserProvider>
+          <RouterProvider router={router} />
+        </UserProvider>
       </ApolloProvider>
     </ThemeProvider>
   </React.StrictMode>
