@@ -16,7 +16,7 @@ export const GET_RESERVATIONS: TypedDocumentNode<GetCalendarQuery, GetCalendarQu
     $pastTake: Int = 5
   ) {
     upcoming: listCalendars(
-      where: { AND: [$where, { state: { equals: Open } }, { from: { isNull: false } }] }
+      where: { AND: [{ state: { equals: Open } }, $where] }
       orderBy: $orderBy
       skip: $upcomingSkip
       take: $upcomingTake
@@ -24,7 +24,7 @@ export const GET_RESERVATIONS: TypedDocumentNode<GetCalendarQuery, GetCalendarQu
       ...Reservation
     }
     past: listCalendars(
-      where: { AND: [$where, { NOT: [{ state: { equals: Open } }, { state: { equals: Canceled } }] }, { from: { isNull: false } }] }
+      where: { AND: [{ state: { notIn: [ Open, Canceled ] } }, $where] }
       orderBy: $orderBy
       skip: $pastSkip
       take: $pastTake

@@ -23,6 +23,7 @@ function Index() {
           customers: {
             every: { id: { equals: process.env.REACT_APP_CUSTOMER_ID } },
           },
+          from: { isNull: false },
         },
         orderBy: [
           {
