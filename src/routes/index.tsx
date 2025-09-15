@@ -1,7 +1,5 @@
-import Button from "@mui/material/Button";
 import { NetworkStatus, useQuery } from "@apollo/client";
-import Grid from "@mui/material/Grid";
-import Skeleton from "@mui/material/Skeleton";
+import Button from "@mui/material/Button";
 import Typography from "@mui/material/Typography";
 import { createFileRoute } from "@tanstack/react-router";
 import { ReservationList } from "../components/ReservationList";
@@ -59,13 +57,9 @@ function Index() {
     <>
       <Typography variant="h1">Moje rezervace</Typography>
       {loading && (
-        <Grid component="ul" rowGap={1.5} container direction="column">
-          {Array.from({ length: 5 }).map((_, index) => (
-            <li key={index}>
-              <Skeleton variant="rounded" sx={{ height: 120 }} />
-            </li>
-          ))}
-        </Grid>
+        <ReservationList
+          loading
+        />
       )}
       {!loading && error && (
         <div>
@@ -80,7 +74,7 @@ function Index() {
         <ReservationList
           data={data?.upcoming}
           onFetchMore={handleFetchMoreUpcoming}
-          loading={networkStatus === NetworkStatus.fetchMore}
+          fetching={networkStatus === NetworkStatus.fetchMore}
         />
       )}
       {!loading && data?.past?.length && (
