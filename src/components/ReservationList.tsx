@@ -17,11 +17,11 @@ export const ReservationList: FC<ReservationListProps> = ({
 }) => {
   return (
     <>
-      <Grid component="ul" rowGap={1.5} container direction="column">
+      <Grid component="ul" spacing={1.5} container>
         {data?.map((reservation) => (
-          <li key={reservation.id}>
+          <Grid component="li" key={reservation.id} size={{ xs: 12, md: 6, lg: 4 }}>
             <Reservation reservation={reservation} />
-          </li>
+          </Grid>
         ))}
       </Grid>
       <Grid marginTop={3} justifyContent="center" container>
