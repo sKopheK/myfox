@@ -29,4 +29,10 @@ li {
   --button-submit-text: #{map.get(colors.$palette, white)};
 
   --link-primary: #{map.get(colors.$palette, green)};
+
+  --alert-info-bg: #{rgba(map.get(colors.$palette, green), .25)};
+  --alert-info-text: #{map.get(colors.$palette, black)};
+
+  --alert-success-bg: #{rgba(map.get(colors.$palette, green), .25)};
+  --alert-success-text: #{map.get(colors.$palette, black)};
 }

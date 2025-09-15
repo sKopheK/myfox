@@ -103,13 +103,20 @@ const theme = createTheme({
     MuiAlert: {
       styleOverrides: {
         root: {
-          color: "var(--black)",
-          alignItems: 'center'
+          alignItems: "center",
+        },
+        standardInfo: {
+          backgroundColor: "var(--alert-info-bg)",
+          color: "var(--alert-info-text)",
+        },
+        standardSuccess: {
+          backgroundColor: "var(--alert-success-bg)",
+          color: "var(--alert-success-text)",
         },
       },
       defaultProps: {
         iconMapping: {
-          success: (
+          info: (
             <svg
               width="30"
               height="30"
