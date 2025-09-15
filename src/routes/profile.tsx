@@ -14,7 +14,7 @@ function Profile() {
   return (
     <>
       <Typography variant="h1">Osobní údaje</Typography>
-      <Alert sx={{ marginBottom: 2.5 }}>
+      <Alert sx={{ marginBottom: 2.5 }} severity="info">
         Údaje se použijí v příštích rezervacích, které se tím zrychlí.
       </Alert>
 
