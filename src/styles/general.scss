@@ -25,4 +25,8 @@ li {
 
   --button-bg: #{map.get(colors.$palette, gray)};
   --button-text: #{map.get(colors.$palette, black)};
+  --button-submit-bg: #{map.get(colors.$palette, green-lighter)};
+  --button-submit-text: #{map.get(colors.$palette, white)};
+
+  --link-primary: #{map.get(colors.$palette, green)};
 }

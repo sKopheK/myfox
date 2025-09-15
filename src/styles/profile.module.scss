@@ -1,0 +1,14 @@
+.buttonWrapper {
+  margin-top: 4rem;
+  text-align: center;
+}
+
+.changePasswordLink {
+  color: var(--link-primary);
+  text-decoration: none;
+
+  &:focus,
+  &:hover {
+    text-decoration: underline;
+  }
+}
