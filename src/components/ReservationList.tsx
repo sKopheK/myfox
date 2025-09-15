@@ -7,13 +7,13 @@ import { Reservation } from "./Reservation";
 type ReservationListProps = {
   data?: ReservationFragment[] | null;
   onFetchMore: () => void;
-  loading?: boolean
+  fetching?: boolean
 };
 
 export const ReservationList: FC<ReservationListProps> = ({
   data,
   onFetchMore,
-  loading,
+  fetching,
 }) => {
   return (
     <>
@@ -25,7 +25,7 @@ export const ReservationList: FC<ReservationListProps> = ({
         ))}
       </Grid>
       <Grid marginTop={3} justifyContent="center" container>
-        <Button onClick={onFetchMore} loading={loading}>Načíst další</Button>
+        <Button onClick={onFetchMore} loading={fetching}>Načíst další</Button>
       </Grid>
     </>
   );
