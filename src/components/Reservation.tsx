@@ -4,14 +4,16 @@ import Card from "@mui/material/Card";
 import CardContent from "@mui/material/CardContent";
 import Grid from "@mui/material/Grid";
 import Menu from "@mui/material/Menu";
+import Skeleton from "@mui/material/Skeleton";
 import MenuItem from "@mui/material/MenuItem";
 import Typography from "@mui/material/Typography";
 import { format } from "date-fns";
 import { FC, MouseEvent, useRef, useState } from "react";
+import { v4 as uuid } from "uuid";
+import { useQuery as useRestQuery } from "@tanstack/react-query";
 
 import { ReservationFragment } from "../types/__generated__/graphql";
 
-import { v4 as uuid } from "uuid";
 import { REGISTRATION_FORM_URL_ALIAS_VARIABLE } from "../constants";
 import classes from "./Reservation.module.scss";
 
@@ -47,18 +49,23 @@ export const Reservation: FC<ReservationProps> = ({
   const imgSecret =
     carts[0]?.item?.picture?.secret ?? subject?.microsite?.logo?.secret;
 
+  const { data: imgUrl, isLoading } = useRestQuery({
+    queryKey: ["logo", imgSecret],
+    queryFn: () =>
+      fetch(`${process.env.REACT_APP_IMG_URL_PREFIX}${imgSecret}`)
+        .then((res) => res.text())
+        .then((text) => text),
+    enabled: !!imgSecret,
+  });
+
   return (
     <Card>
       <CardContent className={classes.layout}>
         <div className={classes.logoWrapper}>
-          {imgSecret ? (
-            <img
-              src={`${process.env.REACT_APP_IMG_URL_PREFIX}${imgSecret}`}
-              alt="Logo podniku"
-              className={classes.logo}
-            />
-          ) : (
-            <BrokenImageIcon />
+          {(!imgSecret || (!isLoading && !imgUrl)) && <BrokenImageIcon />}
+          {imgSecret && isLoading && <Skeleton variant="rounded" />}
+          {imgSecret && imgUrl && (
+            <img src={imgUrl} alt="Logo podniku" className={classes.logo} />
           )}
         </div>
         <Grid rowGap={1} container direction="column">
