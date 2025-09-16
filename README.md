@@ -1,10 +1,24 @@
-# Getting Started with Create React App
+# myFox programming assignment
 
 This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
 
-## Environment variables
+## Libraries
 
-It's crucical to create .env file with config variables - see .env.example for detail
+- [TypeScript](https://www.typescriptlang.org/) (typescript)
+- [GraphQL](https://graphql.org/) (graphql)
+- [Apollo](https://www.apollographql.com/) (apollo)
+- [Material UI](https://mui.com/) (mui-material)
+- [SASS](https://sass-lang.com/) (sass)
+- [Tanstack Router](https://tanstack.com/router) (tanstack/react-router)
+- [Tanstack Query](https://tanstack.com/query) (tanstack/react-query)
+- [React Hook Form](https://react-hook-form.com/) (react-hook-forms)
+
+## Running project for the first time
+
+1. create .env file with config variables - see .env.example for detail
+2. install dependencies: `yarn install`
+3. run codegen to validate and generate types for graphQL documents: `yarn codegen`
+4. run app : `yarn start`
 
 ## Available Scripts
 
