@@ -21,6 +21,9 @@ function Index() {
           customers: {
             every: { id: { equals: process.env.REACT_APP_CUSTOMER_ID } },
           },
+          carts: {
+            some: {},
+          },
           from: { isNull: false },
         },
         orderBy: [
@@ -56,15 +59,16 @@ function Index() {
   return (
     <>
       <Typography variant="h1">Moje rezervace</Typography>
-      {loading && (
-        <ReservationList
-          loading
-        />
-      )}
+      {loading && <ReservationList loading />}
       {!loading && error && (
         <div>
           <p>Nepodařilo se načíst rezervace. Zkuste to prosím znovu</p>
-          <Button onClick={() => refetch()} loading={networkStatus === NetworkStatus.refetch}>Načíst rezervace</Button>
+          <Button
+            onClick={() => refetch()}
+            loading={networkStatus === NetworkStatus.refetch}
+          >
+            Načíst rezervace
+          </Button>
         </div>
       )}
       {!loading && !error && !data?.upcoming?.length && (
@@ -77,7 +81,7 @@ function Index() {
           fetching={networkStatus === NetworkStatus.fetchMore}
         />
       )}
-      {!loading && data?.past?.length && (
+      {!loading && (data?.past?.length ?? 0) > 0 && (
         <div className={classes.pastEvents}>
           <Typography variant="h1">Objednejte se znovu</Typography>
           <ReservationList
