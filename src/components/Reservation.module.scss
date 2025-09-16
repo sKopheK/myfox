@@ -31,13 +31,7 @@
   object-fit: cover;
 }
 
-.itemList {
-  display: flex;
-  flex-direction: column;
-  gap: 0.7rem;
-}
-
-.item {
+.cartItem {
   display: flex;
   flex-direction: column;
 }

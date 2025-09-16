@@ -102,22 +102,13 @@ export const Reservation: FC<ReservationProps> = ({
             </div>
           </div>
           {carts.length > 0 && (
-            <ul className={classes.itemList}>
-              {carts.map(({ id, item }) => {
-                const name = item?.name ?? "";
-                const duration = item?.duration ?? "";
-                const dateTime = (from ?? undefined) as string;
-                return (
-                  <li key={id} className={classes.item}>
-                    <span className={classes.itemName}>{name}</span>
-                    {dateTime && <span>{format(dateTime, "d.M.y H:mm")}</span>}
-                    <span className={classes.description}>
-                      {duration} minut, {item?.priceVat} Kč
-                    </span>
-                  </li>
-                );
-              })}
-            </ul>
+            <div className={classes.cartItem}>
+              <span className={classes.itemName}>{carts[0].item?.name ?? ""}</span>
+              {!!from && <span>{format(from as string, "d.M.y H:mm")}</span>}
+              <span className={classes.description}>
+                {carts[0].item?.duration ?? 0} minut, {carts[0].item?.priceVat} Kč
+              </span>
+            </div>
           )}
           <Grid className={classes.buttonWrapper}>
             <Button variant="contained">Trasa</Button>
