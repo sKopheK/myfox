@@ -4,6 +4,7 @@ import ReactDOM from "react-dom/client";
 import { ApolloClient, HttpLink, InMemoryCache } from "@apollo/client";
 import { loadDevMessages, loadErrorMessages } from "@apollo/client/dev";
 import { ApolloProvider } from "@apollo/client/react";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 
 import { RouterProvider, createRouter } from "@tanstack/react-router";
 import { routeTree } from "./routeTree.gen";
@@ -21,7 +22,6 @@ import "@fontsource/inter/700.css";
 import "./styles/general.scss";
 
 const router = createRouter({ routeTree });
-
 const theme = createTheme({
   typography: {
     fontFamily: [
@@ -166,6 +166,8 @@ const client = new ApolloClient({
   }),
 });
 
+const queryClient = new QueryClient();
+
 if (process.env.REACT_APP_DEVELOPMENT_MODE === "true") {
   loadDevMessages();
   loadErrorMessages();
@@ -180,9 +182,11 @@ root.render(
     <ThemeProvider theme={theme}>
       <CssBaseline />
       <ApolloProvider client={client}>
-        <UserProvider>
-          <RouterProvider router={router} />
-        </UserProvider>
+        <QueryClientProvider client={queryClient}>
+          <UserProvider>
+            <RouterProvider router={router} />
+          </UserProvider>
+        </QueryClientProvider>
       </ApolloProvider>
     </ThemeProvider>
   </React.StrictMode>
