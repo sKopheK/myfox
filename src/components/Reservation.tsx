@@ -59,7 +59,7 @@ export const Reservation: FC<ReservationProps> = ({
   });
 
   return (
-    <Card>
+    <Card className={classes.wrapper}>
       <CardContent className={classes.layout}>
         <div className={classes.logoWrapper}>
           {(!imgSecret || (!isLoading && !imgUrl)) && <BrokenImageIcon />}
@@ -68,7 +68,7 @@ export const Reservation: FC<ReservationProps> = ({
             <img src={imgUrl} alt="Logo podniku" className={classes.logo} />
           )}
         </div>
-        <Grid rowGap={1} container direction="column">
+        <Grid rowGap={1} container direction="column" className={classes.infoWrapper}>
           <div>
             <Typography variant="h2" className={classes.heading}>
               {shop?.name}
